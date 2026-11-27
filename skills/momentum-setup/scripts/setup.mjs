@@ -175,7 +175,7 @@ const targets = {
       writeJson(file, data, `SessionStart hook group "${ID}" ${uninstall ? "removed" : "added"}`);
     }
     if (only.includes("agent")) {
-      actions.push("skip agent  (agy loads agents from plugins: agy plugin install https://github.com/sonneville-code/skills)");
+      actions.push("skip agent  (agy loads agents only from plugins. For the agent without a second copy of the skills: agy plugin install https://github.com/sonneville-code/skills/tree/main/worker)");
     }
   },
   opencode() {

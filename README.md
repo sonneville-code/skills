@@ -58,6 +58,12 @@ agy plugin install https://github.com/sonneville-code/skills/tree/main/adhd    #
 agy plugin install https://github.com/sonneville-code/skills/tree/main/genui   # optional
 ```
 
+If you installed the skills with `npx skills` instead, install only the worker agent, so Antigravity does not load every skill twice:
+
+```bash
+agy plugin install https://github.com/sonneville-code/skills/tree/main/worker
+```
+
 ### Hermes Agent
 
 ```bash
@@ -96,7 +102,7 @@ The `skills` CLI copies skill folders and nothing else, so it cannot add hooks o
 | Codex | yes (trust it once on the Hooks screen) | yes |
 | Cursor | yes | yes |
 | GitHub Copilot CLI | yes (project hooks need a trusted folder) | yes |
-| Antigravity | yes | through `agy plugin install` |
+| Antigravity | yes | through `agy plugin install .../tree/main/worker` |
 | OpenCode | yes | yes |
 | Hermes | yes | no, Hermes has no agent files |
 

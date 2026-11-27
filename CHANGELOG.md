@@ -6,6 +6,7 @@ All notable changes to this project are recorded here. The format follows Keep a
 
 ### Added
 
+- `momentum-worker` plugin for Antigravity (`worker/`): the worker agent without the skills, so an `npx skills` install plus the agent does not load every skill twice.
 - `momentum-setup` supports GitHub Copilot CLI: a `sessionStart` hook file in `~/.copilot/hooks` and the `momentum-worker` agent in `~/.copilot/agents`.
 
 ## [0.5.1] - 2026-11-28

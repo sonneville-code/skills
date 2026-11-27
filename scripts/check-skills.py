@@ -93,6 +93,7 @@ for manifest in ["package.json"] + [f"{d}/.{k}-plugin/plugin.json" for d in ("."
         fail(manifest, "missing manifest")
         continue
     versions[manifest] = json.loads(path.read_text())["version"]
+versions["worker/.antigravity-plugin/plugin.json"] = json.loads((ROOT / "worker/.antigravity-plugin/plugin.json").read_text())["version"]
 hermes = ROOT / ".hermes-plugin/plugin.yaml"
 match = re.search(r"^version:\s*(\S+)", hermes.read_text(), re.M) if hermes.exists() else None
 versions[".hermes-plugin/plugin.yaml"] = match.group(1) if match else None
@@ -103,6 +104,9 @@ asset = (ROOT / "skills/momentum-setup/assets/momentum-worker.md").read_text()
 plugin_agent = ROOT / "agents/momentum-worker.md"
 if not plugin_agent.exists() or not plugin_agent.read_text().endswith(asset):
     fail("agents/momentum-worker.md", "must end with skills/momentum-setup/assets/momentum-worker.md; regenerate it")
+worker_agent = ROOT / "worker/agents/momentum-worker.md"
+if not worker_agent.exists() or worker_agent.read_text() != plugin_agent.read_text():
+    fail("worker/agents/momentum-worker.md", "must equal agents/momentum-worker.md; copy it")
 
 skip = {".git", "node_modules", "__pycache__"}
 for path in ROOT.rglob("*"):

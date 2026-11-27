@@ -1,0 +1,19 @@
+{
+  "name": "momentum-worker",
+  "displayName": "Momentum Worker",
+  "version": "0.5.2",
+  "description": "Only the momentum-worker subagent, with no skills. For Antigravity users who install the skills with npx skills and want the agent without loading every skill twice.",
+  "category": "Developer Tools",
+  "keywords": [
+    "agent",
+    "subagent",
+    "delegation"
+  ],
+  "author": {
+    "name": "sonneville-code",
+    "url": "https://github.com/sonneville-code"
+  },
+  "homepage": "https://github.com/sonneville-code/skills",
+  "repository": "https://github.com/sonneville-code/skills",
+  "license": "MIT"
+}

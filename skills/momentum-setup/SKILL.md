@@ -35,7 +35,7 @@ Done when the user has approved the plan, the files hold the new entries, and th
 | codex | `SessionStart` in `hooks.json` | `agents/momentum-worker.toml` |
 | cursor | `sessionStart` in `hooks.json` | `agents/momentum-worker.md` |
 | copilot | `hooks/momentum-val-mode.json` (user: `~/.copilot/`, project: `.github/`; project hooks run only in a trusted folder) | `agents/momentum-worker.agent.md` |
-| agy | `SessionStart` group in `hooks.json` (user: `~/.gemini/config/`, project: `.agents/`) | Through the plugin install only |
+| agy | `SessionStart` group in `hooks.json` (user: `~/.gemini/config/`, project: `.agents/`) | Only through a plugin: `agy plugin install https://github.com/sonneville-code/skills/tree/main/worker` adds the agent without the skills |
 | opencode | A plugin file, listed in `opencode.json` | `agents/momentum-worker.md` |
 | hermes | A plugin that adds val-mode to the first turn | None (Hermes has no agent files) |
 
