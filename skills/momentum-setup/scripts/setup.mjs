@@ -81,7 +81,7 @@ function findValMode() {
 function hookCommand(format) {
   const valMode = findValMode();
   if (!valMode) {
-    console.error("val-mode is not installed. Install it first: npx skills add sonneville-code/skills -s val-mode (or pass --val-mode PATH).");
+    console.error("val-mode is not installed. Install it from the same source as momentum, or pass --val-mode PATH.");
     process.exit(3);
   }
   return `node ${quote(HOOK_SCRIPT)} --format ${format} --skill ${quote(valMode)} --level ${level} --id ${ID}`;
@@ -175,7 +175,7 @@ const targets = {
       writeJson(file, data, `SessionStart hook group "${ID}" ${uninstall ? "removed" : "added"}`);
     }
     if (only.includes("agent")) {
-      actions.push("skip agent  (agy loads agents only from plugins. For the agent without a second copy of the skills: agy plugin install https://github.com/sonneville-code/skills/tree/main/worker)");
+      actions.push("skip agent  (agy loads agents only from plugins. The momentum README names the agent-only plugin, which adds the agent without a second copy of the skills)");
     }
   },
   opencode() {

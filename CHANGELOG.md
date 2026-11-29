@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows Keep a
 
 - `momentum-worker` plugin for Antigravity (`worker/`): the worker agent without the skills, so an `npx skills` install plus the agent does not load every skill twice.
 
+### Changed
+
+- `momentum-setup` no longer tells the agent to install anything from a URL. When `val-mode` is missing it stops and asks the user, which clears the Snyk unverifiable-dependency finding.
+
 ## [0.5.2] - 2026-11-28
 
 ### Added

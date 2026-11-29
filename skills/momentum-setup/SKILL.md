@@ -15,7 +15,7 @@ disable-model-invocation: true
    - what to install: hook and agent / agent only / hook only
    - scope: user (every project) / project (this folder only)
    - val-mode level: default / terse
-   The hook needs the `val-mode` skill. If it is missing, offer `npx skills add sonneville-code/skills -s val-mode` first.
+   The hook needs the `val-mode` skill. If it is missing, stop and tell the user to install it from the same source they installed momentum from. Install nothing yourself.
 3. **Dry run.** Run the script with `--dry-run` and show the user the list of files it will touch:
 
    ```bash
@@ -35,7 +35,7 @@ Done when the user has approved the plan, the files hold the new entries, and th
 | codex | `SessionStart` in `hooks.json` | `agents/momentum-worker.toml` |
 | cursor | `sessionStart` in `hooks.json` | `agents/momentum-worker.md` |
 | copilot | `hooks/momentum-val-mode.json` (user: `~/.copilot/`, project: `.github/`; project hooks run only in a trusted folder) | `agents/momentum-worker.agent.md` |
-| agy | `SessionStart` group in `hooks.json` (user: `~/.gemini/config/`, project: `.agents/`) | Only through a plugin: `agy plugin install https://github.com/sonneville-code/skills/tree/main/worker` adds the agent without the skills |
+| agy | `SessionStart` group in `hooks.json` (user: `~/.gemini/config/`, project: `.agents/`) | Only through a plugin. The momentum README names the agent-only plugin, which adds the agent without a second copy of the skills |
 | opencode | A plugin file, listed in `opencode.json` | `agents/momentum-worker.md` |
 | hermes | A plugin that adds val-mode to the first turn | None (Hermes has no agent files) |
 
