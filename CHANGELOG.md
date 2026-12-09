@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.5.4] - 2026-12-09
+
+### Changed
+
+- `val-mode`: two new reply rules. Decide, then write: gather first, take one position, and keep only the verdict, the deciding reason and the next step. One move at a time: when a result changes what comes next, give the single most informative step and wait for its result.
+
 ## [0.5.3] - 2026-11-28
 
 ### Added
