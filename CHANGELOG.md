@@ -2,6 +2,22 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.7.0] - 2026-12-10
+
+### Added
+
+- `voice`: drafts messages, posts and meeting or call scripts for other people. It collects the real facts first, reads a card on the reader, copies the user's register from sent samples, then runs `unslop`. Edits the user makes can be saved back to the card. New profile keys: `voice` and `people`.
+
+### Changed
+
+- `unslop`: messages to people now route to `voice`, which calls `unslop` as its last pass.
+- `val-mode`: logs routing misses (a skill that should have fired and did not) to a routing log, one line each.
+- `routing-tune`: reads the routing log first, fixes repeated misses before single ones, and marks fixed lines `reviewed`. New rung 0, wait and measure: thin evidence changes nothing. Each run sets the log's `next review` date 7 days out, and `val-mode` suggests `/routing-tune` once that date passes. New profile key: `routing log`.
+- `val-mode`: rule 13 gets a length budget. A direct question gets about 80 words: verdict, deciding reason, one next step, at most one condition that would flip it. In a 5-prompt test this cut replies from 239 to 115 words on average.
+- `val-mode`: rule 14 applies only when results chain. Independent, safe actions run in parallel or autonomously without stopping, and their decisions collect into one batched question.
+- `momentum-setup`: new `grok` target. Grok Build never shows SessionStart hook output to the model, so val-mode loads as a rule file linked from `~/.grok/rules`.
+- `rd-method`: the option list always includes one that changes nothing yet: do nothing, or measure until a check date.
+
 ## [0.6.0] - 2026-12-10
 
 ### Changed

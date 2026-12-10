@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from writing that leaves the chat. Use when drafting or editing docs, READMEs, commit messages, PR text, notes, or messages to clients, staff or the marketing team, in English or Bahasa Indonesia.
+description: Cut AI tells from writing that leaves the chat. Use when drafting or editing docs, READMEs, commit messages, PR text or notes, in English or Bahasa Indonesia, and as the last pass of `voice` on messages to people.
 ---
 
 # Unslop

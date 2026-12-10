@@ -12,7 +12,7 @@ momentum ships as three plugins for Claude Code, Codex, Grok Build (formerly Cur
 
 | Plugin | For | What it adds |
 |---|---|---|
-| `momentum` | Anyone | 22 skills for building, reviewing, debugging, verifying, delegating, pausing and writing, plus the `momentum-worker` subagent |
+| `momentum` | Anyone | 23 skills for building, reviewing, debugging, verifying, delegating, pausing and writing, plus the `momentum-worker` subagent |
 | `momentum-adhd` | Optional, for ADHD readers or anyone who wants action-first replies | `val-mode`, `first-step`, `scope-guard`, and an opt-in session hook (Claude Code) |
 | `momentum-genui` | Optional, for [Paseo](https://paseo.sh) users | `genui`, so agents answer with Paseo inline UI blocks that render correctly, and `paseo-workspace-api`, to read and label Paseo sidebar workspaces |
 
@@ -100,7 +100,7 @@ The `skills` CLI copies skill folders and nothing else, so it cannot add hooks o
 |---|---|---|
 | Claude Code | yes | yes |
 | Codex | yes (trust it once on the Hooks screen) | yes |
-| Grok Build (formerly Cursor) | yes (review it once with `/hooks-trust`) | yes |
+| Grok Build (formerly Cursor) | through a rule file: run setup with `grok` | yes |
 | GitHub Copilot CLI | yes (project hooks need a trusted folder) | yes |
 | Antigravity | yes | through `agy plugin install .../tree/main/worker` |
 | OpenCode | yes | yes |
@@ -119,6 +119,7 @@ Manual skills run only when you type their name. The rest fire on their own when
 | Thinking | `rd-method`, `diverge`, `grill` (manual), `shared-language` | Pick an approach with evidence, widen a hard design decision across isolated viewpoints, pressure-test a plan, keep one word per concept in `GLOSSARY.md` |
 | Building | `build`, `tdd`, `debug`, `review`, `verify`, `micro-commits`, `create-verification-skill` (manual), `maintain-verification-skill` (manual) | A default order and a stop rule for each kind of change, test-first work, root-cause debugging, code review in both directions, an evidence gate before "done", small commits, a project-local skill that proves behavior on the real app |
 | Agents and focus | `brief`, `review-window` (manual), `catch-up`, `checkpoint` | Brief agents so they finish without questions, check on all of them at once, get a plain recap of what changed, pause and resume without redoing work |
+| Writing | `voice` | Draft messages to people in your own voice, with real facts and the reader's register |
 | Writing | `unslop` | Cut AI tells from docs, commits, PR text and messages |
 | Housekeeping | `archive-audit`, `learn` (manual), `routing-tune` (manual), `momentum-setup` (manual), `momentum` (manual router) | A wrap-up audit, turn repeated corrections into checks, fix skills that fire wrong, add hooks and the worker agent after `npx skills`, and a router that names the right skill |
 

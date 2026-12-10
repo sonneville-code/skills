@@ -9,6 +9,8 @@ description: Propose (never silently apply) minimal fixes to the agent's own rou
 Goal: after a real miss or overlap, make the smallest change that stops it recurring, so nobody has to type "use skill X" again. Skill descriptions and AGENTS.md load on every turn of every harness, so each added line has a standing token cost. That is why merging and deleting beat adding.
 
 ## Gate
+Read the routing log first: the profile's `routing log`, else `~/.local/state/momentum/routing-misses.md`. Its first line is `next review: YYYY-MM-DD`; every other line is a logged miss. At the end of each run, set the next review to 7 days out. Two or more lines naming the same skill or task shape are a pattern; fix patterns before single misses. After a fix is applied, mark those lines `reviewed` so the next run skips them.
+
 State the concrete miss or overlap in one line. Without evidence, stop quietly: proposals built on guesses add lines that cost tokens and fix nothing. Audit the whole setup only when the user explicitly asks.
 
 ## Canon
@@ -34,6 +36,7 @@ Run it before proposing any addition, scoped to the area you would touch, so the
 Resolve in this order: merge into the existing item (fold in its unique triggers and safety lines), delete the weaker one, reduce one to a thin pointer, or keep both with a one-line reason they differ. Prefer merging because one item with a clear owner is easier for the agent to pick correctly than two near-twins. If an existing item could absorb the change, extend it rather than adding a new one. Deleting or archiving a skill needs explicit approval, and the proposal lists what the merge would lose.
 
 ## Fix ladder (cheapest first; stop at the first rung that works)
+0. Wait and measure: one miss, or evidence too thin to name a cause. Keep it in the log, change nothing, and let the next review decide. Doing nothing is a valid result; say so in one line.
 1. Edit or merge into one skill description.
 2. Edit or merge one row in your global agent instructions file (net growth at most 2 lines; harness files stay pointers).
 3. Thin skill that delegates to the canon skill, with no logic copied.

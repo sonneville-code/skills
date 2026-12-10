@@ -4,7 +4,7 @@
 //   node setup.mjs <harness> [--scope user|project] [--only hook,agent] [--level default|terse]
 //                  [--project-dir DIR] [--val-mode PATH] [--dry-run] [--uninstall]
 //
-// harness: claude | codex | cursor | copilot | agy | opencode | hermes
+// harness: claude | codex | cursor | grok | copilot | agy | opencode | hermes
 // hook:  a session-start hook that loads the val-mode skill (needs val-mode installed).
 // agent: the momentum-worker subagent definition.
 //
@@ -22,7 +22,7 @@ const SKILL_DIR = path.dirname(HERE);
 const HOOK_SCRIPT = path.join(HERE, "session-start.mjs");
 const ID = "momentum-val-mode";
 const MARK = "managed-by: momentum-setup";
-const HARNESSES = ["claude", "codex", "cursor", "copilot", "agy", "opencode", "hermes"];
+const HARNESSES = ["claude", "codex", "cursor", "grok", "copilot", "agy", "opencode", "hermes"];
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(`--${name}`);
@@ -154,6 +154,32 @@ const targets = {
       writeJson(file, data, `sessionStart hook ${uninstall ? "removed" : "added"}`);
     }
     if (only.includes("agent")) writeAgent(path.join(base, "agents", "momentum-worker.md"), agentMarkdown());
+  },
+  grok() {
+    // Grok Build (formerly Cursor) never shows SessionStart hook output to the model, but it loads
+    // every *.md in $GROK_HOME/rules (project: .grok/rules) in every session. A symlink to val-mode
+    // keeps the rule current when the skill updates; the copy fallback covers systems without symlinks.
+    // The worker agent comes from the cursor target, which Grok also reads.
+    const base = scope === "project" ? path.join(projectDir, ".grok") : process.env.GROK_HOME || path.join(home, ".grok");
+    if (only.includes("hook")) {
+      const file = path.join(base, "rules", `${ID}.md`);
+      if (uninstall) return remove(file, "val-mode rule");
+      const valMode = findValMode();
+      if (!valMode) {
+        console.error("val-mode is not installed. Install it from the same source as momentum, or pass --val-mode PATH.");
+        process.exit(3);
+      }
+      actions.push(`link ${file} -> ${valMode}  (val-mode rule)`);
+      if (dryRun) return;
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.rmSync(file, { force: true });
+      try {
+        fs.symlinkSync(valMode, file);
+      } catch {
+        fs.copyFileSync(valMode, file);
+      }
+    }
+    if (only.includes("agent")) writeAgent(path.join(path.dirname(base), ".cursor", "agents", "momentum-worker.md"), agentMarkdown());
   },
   copilot() {
     // Copilot CLI reads every JSON file in ~/.copilot/hooks (repo: .github/hooks), so the hook gets a file of its own.
