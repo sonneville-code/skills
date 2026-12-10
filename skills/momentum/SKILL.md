@@ -32,7 +32,7 @@ Answer with the one skill that fits, then run it. When two fit, run them in the 
 | Lost track, "catch me up" | `catch-up` |
 | Pause, resume, or hand off | `checkpoint` |
 | End of session, "anything left?" | `archive-audit` |
-| The same correction twice | `/learn` |
+| The same correction twice, or work that overturned a belief | `learn` |
 | Routing miss, wrong skill fired | `routing-tune` |
 | Add the session hook or worker agent after `npx skills` | `/momentum-setup` |
 | Hand a scoped task to a subagent | the `momentum-worker` agent, briefed with `brief` |

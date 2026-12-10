@@ -8,7 +8,7 @@ Agent skills that keep work moving: one goal, a way to check it, evidence before
 
 The name comes from one idea: keep moving forward, not aiming for perfection. Small, verified wins build speed, and speed gets real work finished.
 
-momentum ships as three plugins for Claude Code, Codex, Cursor, Antigravity, Hermes and OpenCode, and as plain Agent Skills (`SKILL.md` folders) for every other harness.
+momentum ships as three plugins for Claude Code, Codex, Grok Build (formerly Cursor), Antigravity, Hermes and OpenCode, and as plain Agent Skills (`SKILL.md` folders) for every other harness.
 
 | Plugin | For | What it adds |
 |---|---|---|
@@ -42,13 +42,13 @@ codex plugin add momentum-adhd@sonneville-code          # optional
 codex plugin add momentum-genui@sonneville-code         # optional
 ```
 
-### Cursor
+### Grok Build (formerly Cursor)
 
 ```bash
 cursor-agent plugin marketplace add https://github.com/sonneville-code/skills
 ```
 
-Then install `momentum`, and any add-on you want, from the marketplace panel in Cursor.
+Then install `momentum`, and any add-on you want, from the marketplace panel. Grok Build still reads `.cursor-plugin` manifests and `~/.cursor`, so `cursor-agent` and `grok` install the same way.
 
 ### Antigravity
 
@@ -100,7 +100,7 @@ The `skills` CLI copies skill folders and nothing else, so it cannot add hooks o
 |---|---|---|
 | Claude Code | yes | yes |
 | Codex | yes (trust it once on the Hooks screen) | yes |
-| Cursor | yes | yes |
+| Grok Build (formerly Cursor) | yes (review it once with `/hooks-trust`) | yes |
 | GitHub Copilot CLI | yes (project hooks need a trusted folder) | yes |
 | Antigravity | yes | through `agy plugin install .../tree/main/worker` |
 | OpenCode | yes | yes |
@@ -108,7 +108,7 @@ The `skills` CLI copies skill folders and nothing else, so it cannot add hooks o
 
 ### Name clashes
 
-Claude Code, Codex and Cursor prefix plugin skills with the plugin name (`momentum:verify`). Antigravity, Hermes, OpenCode and the `skills` CLI do not. If you already have a skill with the same name, such as your own `verify`, one of the two wins. Rename or remove one of them.
+Claude Code, Codex and Grok Build prefix plugin skills with the plugin name (`momentum:verify`). Antigravity, Hermes, OpenCode and the `skills` CLI do not. If you already have a skill with the same name, such as your own `verify`, one of the two wins. Rename or remove one of them.
 
 ## Core skills
 

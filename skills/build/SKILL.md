@@ -23,12 +23,12 @@ Name which shape the request is. Each one changes where you stop.
 ## Steps
 
 1. **Goal and check.** Restate the goal, the smallest change that meets it, and how anyone will know it is done, in three lines. A new tool or product passes `scope-guard` first when the momentum-adhd add-on is installed.
-2. **Know before you design.** Trace the affected code. Use the terms in `GLOSSARY.md` and respect ADRs. Ask only what changes the design: one batched question, or `grill` when decisions depend on each other.
+2. **Know before you design.** Read the notes in `docs/solutions/` whose names or text match the area, and carry their constraints into the plan. Trace the affected code. Use the terms in `GLOSSARY.md` and respect ADRs. Ask only what changes the design: one batched question, or `grill` when decisions depend on each other.
 3. **Name the data shape first.** Core types, state, and who writes what (Foundational Thinking, Model the Domain). A module boundary in question: prefer a few deep modules with simple interfaces over many shallow ones.
 4. **Cut into verifiable units.** Each unit is one action that ends in a check: a test, a command, a screenshot. Order them so each check proves the next can start. Keep the units in your progress tool, not in a plan document. Work that spans sessions gets a written spec and a list of tickets in your tracker.
 5. **Execute unit by unit.** Test-first where a cheap seam exists (`tdd`). A failure goes to `debug`. Independent units with disjoint files can go to subagents (`brief`): one git worktree per parallel code agent, the same verify command for all.
 6. **Commit each verified unit** (`micro-commits`). Messages follow `unslop`.
-7. **Finish.** For a change larger than a small fix, run `review` on the diff first. Then run `verify` on the whole change against the request, line by line, on the real app. Report what now works with evidence, the principles that changed a decision, and open decisions. Merge, push and PR wait for the user's go unless it was already given.
+7. **Finish.** For a change larger than a small fix, run `review` on the diff first. Then run `verify` on the whole change against the request, line by line, on the real app. Report what now works with evidence, the principles that changed a decision, and open decisions. If the verified work overturned a belief (a failed approach, a defect review caught, a wrong assumption or doc), run `learn` on that one lesson. Merge, push and PR wait for the user's go unless it was already given.
 
 Done when every unit passed its check, the request is verified on the real artifact, and the report is sent.
 

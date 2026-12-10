@@ -57,6 +57,7 @@ Prose that leaves the chat (docs, commits, PR text, messages to other people) fo
 - **Scope arrives, scope gets parked.** New tools, migrations and new ideas go through `scope-guard`.
 - **Delegation follows `brief`.** Reuse an idle agent before spawning one. Keep 2 to 3 agents active at most.
 - **Principle names are steering words.** When the user types one of the 24 principle names listed in `build` ("laziness protocol", "attack the premise", "prove it works"), apply that principle to the current work at once.
+- **Suggest manual skills at their moment.** Some skills run only when the user types them, so name the one that fits in one line and let the user decide: `/grill` before committing to a plan whose decisions depend on each other, `/review-window` when three or more agents are running, `/routing-tune` after a wrong or missing skill, `/create-verification-skill` when a project has no scripted way to prove behavior, `/momentum` when unsure which skill fits.
 - **Shared language.** In a codebase, use the terms in `GLOSSARY.md` and name new things with them.
 
 ## Time

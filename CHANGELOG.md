@@ -2,6 +2,16 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.6.0] - 2026-12-10
+
+### Changed
+
+- `learn`: one verified surprise now qualifies (a failed approach, a defect review caught, a wrong assumption), not only a correction given twice. A lesson is kept only if a future agent would likely repeat it without a record. New rung below a test: a solution note in `docs/solutions/`. The skill is now model-invocable so `build` can call it.
+- `build`: step 2 reads matching `docs/solutions/` notes before designing; step 7 runs `learn` when the work overturned a belief.
+- `rd-method`: prior art starts with the repo's `docs/solutions/` notes.
+- `val-mode`: suggests manual-only skills (`/grill`, `/review-window`, `/routing-tune`, `/create-verification-skill`, `/momentum`) in one line when their moment comes, since the agent cannot run them itself.
+- README: Cursor is now Grok Build; install steps and paths are unchanged.
+
 ## [0.5.4] - 2026-12-09
 
 ### Changed
