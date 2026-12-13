@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.7.1] - 2026-12-13
+
+### Changed
+
+- `voice`: saves 2 or 3 of the user's own messages from any pasted chat to the voice samples file, so samples grow without copying by hand. It skips duplicates, other people's words and private data, and reports what it saved in one line.
+
 ## [0.7.0] - 2026-12-10
 
 ### Added
