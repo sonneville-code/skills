@@ -27,10 +27,11 @@ Done when every claim in the reply points at output from this turn, or is labell
 | Tests pass | Test run with 0 failures | An earlier run, "should pass" |
 | Build works | Build exit 0 | Lint passing |
 | Bug fixed | The original symptom no longer reproduces | Code changed |
+| Test covers the fix | The test fails with the fix removed | The test passes |
 | Agent finished | The diff or file exists and you read it | The agent's own report |
 | Requirement met | Each line of the request checked off | Tests passing |
 | Number improved | Before and after on the same setup, cause explained | One run |
-| UI works | Screenshot or browser check of the flow | The component renders in a test |
+| UI works | Screenshot or browser check of the flow on every page that renders the changed component, with worst-case data: empty, very long, huge counts, non-Latin text | The component renders in a test, or one page checked |
 
 ## Numbers
 

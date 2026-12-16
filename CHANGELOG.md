@@ -2,6 +2,14 @@
 
 All notable changes to this project are recorded here. The format follows Keep a Changelog, and versions follow semantic versioning.
 
+## [0.7.2] - 2026-12-16
+
+### Changed
+
+- `learn`: looks for five correction signals, including silent edits, repeated nudges and rejected options. It writes the rule at the class level, marks a guessed reason *inferred* until the user confirms it, and moves a rule that was already broken up a level instead of writing it again.
+- `verify`: a test proves a fix only if it fails with the fix removed. A UI check covers every page that renders the changed component, with worst-case data.
+- `catch-up`: names work that was backed out, what was not checked, and choices made for the user that they may want to reverse.
+
 ## [0.7.1] - 2026-12-13
 
 ### Changed
